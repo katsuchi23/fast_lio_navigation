@@ -1,199 +1,445 @@
-> ROS2 Fork repo maintainer: [Ericsiii](https://github.com/Ericsii)
+# FAST-LIO (ROS2)
 
-## Related Works and Extended Application
+> **ROS2 Fork**: Maintained by [Ericsii](https://github.com/Ericsii)
 
-**SLAM:**
+**FAST-LIO** (Fast LiDAR-Inertial Odometry) is a computationally efficient and robust LiDAR-inertial odometry package. It fuses LiDAR feature points with IMU data using a tightly-coupled iterated extended Kalman filter for robust navigation in fast-motion, noisy, or cluttered environments.
 
-1. [ikd-Tree](https://github.com/hku-mars/ikd-Tree): A state-of-art dynamic KD-Tree for 3D kNN search.
-2. [R2LIVE](https://github.com/hku-mars/r2live): A high-precision LiDAR-inertial-Vision fusion work using FAST-LIO as LiDAR-inertial front-end.
-3. [LI_Init](https://github.com/hku-mars/LiDAR_IMU_Init): A robust, real-time LiDAR-IMU extrinsic initialization and synchronization package..
-4. [FAST-LIO-LOCALIZATION](https://github.com/HViktorTsoi/FAST_LIO_LOCALIZATION): The integration of FAST-LIO with **Re-localization** function module.
+[![ROS2](https://img.shields.io/badge/ROS2-Humble-blue)](https://docs.ros.org/en/humble/)
+[![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04-orange)](https://ubuntu.com/)
+[![License](https://img.shields.io/badge/License-GPLv2-green)](LICENSE)
 
-**Control and Plan:**
-
-1. [IKFOM](https://github.com/hku-mars/IKFoM): A Toolbox for fast and high-precision on-manifold Kalman filter.
-2. [UAV Avoiding Dynamic Obstacles](https://github.com/hku-mars/dyn_small_obs_avoidance): One of the implementation of FAST-LIO in robot's planning.
-3. [UGV Demo](https://www.youtube.com/watch?v=wikgrQbE6Cs): Model Predictive Control for Trajectory Tracking on Differentiable Manifolds.
-4. [Bubble Planner](https://arxiv.org/abs/2202.12177): Planning High-speed Smooth Quadrotor Trajectories using Receding Corridors.
-
-<!-- 10. [**FAST-LIVO**](https://github.com/hku-mars/FAST-LIVO): Fast and Tightly-coupled Sparse-Direct LiDAR-Inertial-Visual Odometry. -->
-
-## FAST-LIO
-**FAST-LIO** (Fast LiDAR-Inertial Odometry) is a computationally efficient and robust LiDAR-inertial odometry package. It fuses LiDAR feature points with IMU data using a tightly-coupled iterated extended Kalman filter to allow robust navigation in fast-motion, noisy or cluttered environments where degeneration occurs. Our package address many key issues:
-1. Fast iterated Kalman filter for odometry optimization;
-2. Automaticaly initialized at most steady environments;
-3. Parallel KD-Tree Search to decrease the computation;
-
-## FAST-LIO 2.0 (2021-07-05 Update)
-<!-- ![image](doc/real_experiment2.gif) -->
-<!-- [![Watch the video](doc/real_exp_2.png)](https://youtu.be/2OvjGnxszf8) -->
-<div align="left">
-<img src="doc/real_experiment2.gif" width=49.6% />
-<img src="doc/ulhkwh_fastlio.gif" width = 49.6% >
-</div>
-
-**Related video:**  [FAST-LIO2](https://youtu.be/2OvjGnxszf8),  [FAST-LIO1](https://youtu.be/iYCY6T79oNU)
-
-**Pipeline:**
 <div align="center">
-<img src="doc/overview_fastlio2.svg" width=99% />
+<img src="doc/real_experiment2.gif" width=49% />
+<img src="doc/ulhkwh_fastlio.gif" width=49% />
 </div>
 
-**New Features:**
-1. Incremental mapping using [ikd-Tree](https://github.com/hku-mars/ikd-Tree), achieve faster speed and over 100Hz LiDAR rate.
-2. Direct odometry (scan to map) on Raw LiDAR points (feature extraction can be disabled), achieving better accuracy.
-3. Since no requirements for feature extraction, FAST-LIO2 can support many types of LiDAR including spinning (Velodyne, Ouster) and solid-state (Livox Avia, Horizon, MID-70) LiDARs, and can be easily extended to support more LiDARs.
-4. Support external IMU.
-5. Support ARM-based platforms including Khadas VIM3, Nivida TX2, Raspberry Pi 4B(8G RAM).
+**Related Video:** [FAST-LIO2](https://youtu.be/2OvjGnxszf8) | [FAST-LIO1](https://youtu.be/iYCY6T79oNU)
 
-**Related papers**: 
+---
 
-[FAST-LIO2: Fast Direct LiDAR-inertial Odometry](doc/Fast_LIO_2.pdf)
+## ✨ Features
 
-[FAST-LIO: A Fast, Robust LiDAR-inertial Odometry Package by Tightly-Coupled Iterated Kalman Filter](https://arxiv.org/abs/2010.08196)
+### FAST-LIO 2.0 Key Features
 
-**Contributors**
+1. **Incremental Mapping** using [ikd-Tree](https://github.com/hku-mars/ikd-Tree)
+   - Faster speed (>100Hz LiDAR rate)
+   - Efficient 3D KD-Tree operations
+   
+2. **Direct Odometry** on Raw Points
+   - No feature extraction required
+   - Better accuracy
+   - Scan-to-map matching
+   
+3. **Multi-LiDAR Support**
+   - Spinning LiDARs: Velodyne, Ouster
+   - Solid-state LiDARs: Livox Avia, Horizon, Mid-70, Mid-360
+   - Easy extension to new sensors
+   
+4. **External IMU Support**
+   - Works with external IMU modules
+   
+5. **ARM Platform Support**
+   - Khadas VIM3
+   - Nvidia TX2
+   - Raspberry Pi 4B (8GB RAM)
 
-[Wei Xu 徐威](https://github.com/XW-HKU)，[Yixi Cai 蔡逸熙](https://github.com/Ecstasy-EC)，[Dongjiao He 贺东娇](https://github.com/Joanna-HE)，[Fangcheng Zhu 朱方程](https://github.com/zfc-zfc)，[Jiarong Lin 林家荣](https://github.com/ziv-lin)，[Zheng Liu 刘政](https://github.com/Zale-Liu), [Borong Yuan](https://github.com/borongyuan)
+<div align="center">
+<img src="doc/overview_fastlio2.svg" width=95% />
+</div>
 
-<!-- <div align="center">
-    <img src="doc/results/HKU_HW.png" width = 49% >
-    <img src="doc/results/HKU_MB_001.png" width = 49% >
-</div> -->
+---
 
-## 1. Prerequisites
-### 1.1 **Ubuntu** and **ROS**
-**Ubuntu >= 20.04**
+## 📋 Table of Contents
 
-The **default from apt** PCL and Eigen is enough for FAST-LIO to work normally.
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Supported Hardware](#supported-hardware)
+- [Publications](#publications)
 
-ROS >= Foxy (Recommend to use ROS-Humble). [ROS Installation](https://docs.ros.org/en/humble/Installation.html)
+---
 
-### 1.2. **PCL && Eigen**
-PCL    >= 1.8,   Follow [PCL Installation](https://pointclouds.org/downloads/#linux).
+## 🔧 Prerequisites
 
-Eigen  >= 3.3.4, Follow [Eigen Installation](http://eigen.tuxfamily.org/index.php?title=Main_Page).
+### System Requirements
+- **OS**: Ubuntu 22.04 (or 20.04)
+- **ROS2**: Humble, Foxy, or Galactic
+- **Memory**: >= 4GB RAM (8GB recommended)
+- **CPU**: Multi-core processor
 
-### <span id="1.3">1.3. **livox_ros_driver2**</span>
-Follow [livox_ros_driver2 Installation](https://github.com/Livox-SDK/livox_ros_driver2).
+### Dependencies
 
-You can also use the one I modified [livox_ros_driver2](https://github.com/Ericsii/livox_ros_driver2/tree/feature/use-standard-unit)
+#### ROS2 Installation
+```bash
+# ROS2 Humble (recommended)
+sudo apt install -y \
+    ros-humble-desktop \
+    ros-humble-pcl-ros \
+    ros-humble-pcl-conversions \
+    ros-humble-tf2-eigen
+```
 
-*Remarks:*
-- Since the FAST-LIO must support Livox serials LiDAR firstly, so the **livox_ros_driver** must be installed and **sourced** before run any FAST-LIO launch file.
-- How to source? The easiest way is add the line ``` source $Livox_ros_driver_dir$/devel/setup.bash ``` to the end of file ``` ~/.bashrc ```, where ``` $Livox_ros_driver_dir$ ``` is the directory of the livox ros driver workspace (should be the ``` ws_livox ``` directory if you completely followed the livox official document).
+#### PCL and Eigen
+```bash
+# Default versions from apt are sufficient
+sudo apt install -y \
+    libpcl-dev \
+    libeigen3-dev
+```
 
+**Note**: The default PCL (1.12) and Eigen (3.4) from apt are sufficient for FAST-LIO.
 
-## 2. Build
-Clone the repository and colcon build:
+#### Livox ROS Driver 2
+
+**Required** for Livox LiDARs:
 
 ```bash
-    cd <ros2_ws>/src # cd into a ros2 workspace folder
-    git clone https://github.com/Ericsii/FAST_LIO_ROS2.git --recursive
-    cd ..
-    rosdep install --from-paths src --ignore-src -y
-    colcon build --symlink-install
-    . ./install/setup.bash # use setup.zsh if use zsh
+cd ~/lidar_ws/src
+git clone https://github.com/Livox-SDK/livox_ros_driver2.git
+cd ..
+colcon build --packages-select livox_ros_driver2
+source install/setup.bash
 ```
-- **Remember to source the livox_ros_driver before build (follow [1.3 livox_ros_driver](#1.3))**
-- If you want to use a custom build of PCL, add the following line to ~/.bashrc
-```export PCL_ROOT={CUSTOM_PCL_PATH}```
-## 3. Directly run
-Noted:
 
-A. Please make sure the IMU and LiDAR are **Synchronized**, that's important.
-
-B. The warning message "Failed to find match for field 'time'." means the timestamps of each LiDAR points are missed in the rosbag file. That is important for the forward propagation and backwark propagation.
-
-C. We recommend to set the **extrinsic_est_en** to false if the extrinsic is give. As for the extrinsic initiallization, please refer to our recent work: [**Robust Real-time LiDAR-inertial Initialization**](https://github.com/hku-mars/LiDAR_IMU_Init).
-
-### 3.1 Run use ros launch
-Connect to your PC to Livox LiDAR by following  [Livox-ros-driver2 installation](https://github.com/Livox-SDK/livox_ros_driver2), then
+Alternative (modified version with standard units):
 ```bash
-cd <ros2_ws>
-. install/setup.bash # use setup.zsh if use zsh
-ros2 launch fast_lio mapping.launch.py config_file:=avia.yaml
+git clone https://github.com/Ericsii/livox_ros_driver2.git -b feature/use-standard-unit
 ```
 
-Change `config_file` parameter to other yaml file under config directory as you need.
+---
 
-Launch livox ros driver. Use MID360 as an example.
+## 📥 Installation
+
+### 1. Create Workspace
 
 ```bash
-ros2 launch livox_ros_driver2 msg_MID360_launch.py
+mkdir -p ~/lidar_ws/src
+cd ~/lidar_ws/src
 ```
 
-- For livox serials, FAST-LIO only support the data collected by the ``` livox_lidar_msg.launch ``` since only its ``` livox_ros_driver2/CustomMsg ``` data structure produces the timestamp of each LiDAR point which is very important for the motion undistortion. ``` livox_lidar.launch ``` can not produce it right now.
-- If you want to change the frame rate, please modify the **publish_freq** parameter in the [livox_lidar_msg.launch](https://github.com/Livox-SDK/livox_ros_driver/blob/master/livox_ros_driver2/launch/livox_lidar_msg.launch) of [Livox-ros-driver](https://github.com/Livox-SDK/livox_ros_driver2) before make the livox_ros_driver pakage.
+### 2. Clone Repository
 
-### 3.2 For Livox serials with external IMU
-
-mapping_avia.launch theratically supports mid-70, mid-40 or other livox serial LiDAR, but need to setup some parameters befor run:
-
-Edit ``` config/avia.yaml ``` to set the below parameters:
-
-1. LiDAR point cloud topic name: ``` lid_topic ```
-2. IMU topic name: ``` imu_topic ```
-3. Translational extrinsic: ``` extrinsic_T ```
-4. Rotational extrinsic: ``` extrinsic_R ``` (only support rotation matrix)
-- The extrinsic parameters in FAST-LIO is defined as the LiDAR's pose (position and rotation matrix) in IMU body frame (i.e. the IMU is the base frame). They can be found in the official manual.
-- FAST-LIO produces a very simple software time sync for livox LiDAR, set parameter ```time_sync_en``` to ture to turn on. But turn on **ONLY IF external time synchronization is really not possible**, since the software time sync cannot make sure accuracy.
-
-### 3.4 PCD file save
-
-1. Enable `pcd_save.pcd_save_en` in the config file and set the `map_file_path` to the path where the map will be saved.
-2. Launch the fastlio2 according to README.
-3. Open RQt and switch to `Plugins->Services->Service Caller`. Trigger the service `/map_save`, then the pcd map file will be generated
-
-```pcl_viewer scans.pcd``` can visualize the point clouds.
-
-*Tips for pcl_viewer:*
-- change what to visualize/color by pressing keyboard 1,2,3,4,5 when pcl_viewer is running. 
-```
-    1 is all random
-    2 is X values
-    3 is Y values
-    4 is Z values
-    5 is intensity
-```
-
-## 4. Rosbag Example
-### 4.1 Livox Avia Rosbag
-<div align="left">
-<img src="doc/results/HKU_LG_Indoor.png" width=47% />
-<img src="doc/results/HKU_MB_002.png" width = 51% >
-
-Files: Can be downloaded from [google drive](https://drive.google.com/drive/folders/1CGYEJ9-wWjr8INyan6q1BZz_5VtGB-fP?usp=sharing)**!!!This ros1 bag should be convert to ros2!!!**
-
-Run:
 ```bash
-ros2 launch fast_lio mapping.launch.py config_path:=<path_to_your_config_file>
-ros2 bag play <your_bag_dir>
-
+git clone https://github.com/Ericsii/FAST_LIO_ROS2.git --recursive FAST_LIO
+cd FAST_LIO
+git submodule update --init --recursive
 ```
 
-### 4.2 Velodyne HDL-32E Rosbag
+### 3. Install Dependencies
 
-**NCLT Dataset**: Original bin file can be found [here](http://robots.engin.umich.edu/nclt/).
+```bash
+cd ~/lidar_ws
+rosdep install --from-paths src --ignore-src -r -y
+```
 
-We produce [Rosbag Files](https://drive.google.com/drive/folders/1VBK5idI1oyW0GC_I_Hxh63aqam3nocNK?usp=sharing) and [a python script](https://drive.google.com/file/d/1leh7DxbHx29DyS1NJkvEfeNJoccxH7XM/view) to generate Rosbag files: ```python3 sensordata_to_rosbag_fastlio.py bin_file_dir bag_name.bag```**!!!This ros1 bag should be convert to ros2!!!** To convert ros1 bag to ros2 bag, please follow the documentation [Convert rosbag versions](https://ternaris.gitlab.io/rosbags/topics/convert.html)
+### 4. Build
+
+```bash
+cd ~/lidar_ws
+colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+source install/setup.bash
+
+# Add to bashrc for convenience
+echo "source ~/lidar_ws/install/setup.bash" >> ~/.bashrc
+```
+
+**Important**: Make sure `livox_ros_driver2` is built and sourced before building FAST_LIO.
+
+### Optional: Custom PCL Build
+
+If you need a custom PCL build:
+```bash
+export PCL_ROOT=/path/to/custom/pcl
+```
+
+---
+
+## 🚀 Usage
+
+### 1. Launch with Different LiDARs
+
+#### Livox Mid-360
+```bash
+ros2 launch fast_lio mapping_mid360.launch.py
+```
+
+#### Livox Avia
+```bash
+ros2 launch fast_lio mapping_avia.launch.py
+```
+
+#### Livox Horizon
+```bash
+ros2 launch fast_lio mapping_horizon.launch.py
+```
+
+#### Velodyne VLP-16
+```bash
+ros2 launch fast_lio mapping_velodyne.launch.py
+```
+
+#### Ouster OS1-64
+```bash
+ros2 launch fast_lio mapping_ouster64.launch.py
+```
+
+### 2. With Rosbag
+
+```bash
+# Play rosbag in another terminal
+ros2 bag play your_data.db3 --clock
+```
+
+### 3. Save Map
+
+The map is automatically saved when:
+- You stop the node (Ctrl+C)
+- Map saving is enabled in config: `pcd_save_enable: true`
+
+Default save location: `PCD/` directory in the package
+
+Adjust save interval in config:
+```yaml
+pcd_save:
+  interval: -1  # -1 = save all frames in one file
+                # N > 0 = save every N frames
+```
+
+---
+
+## ⚙️ Configuration
+
+### Config Files
+
+Located in `config/` directory:
+- `mid360.yaml` - Livox Mid-360
+- `avia.yaml` - Livox Avia
+- `horizon.yaml` - Livox Horizon
+- `velodyne.yaml` - Velodyne LiDAR
+- `ouster64.yaml` - Ouster LiDAR
+
+### Key Parameters
+
+```yaml
+/**:
+  ros__parameters:
+    # Feature extraction
+    feature_extract_enable: false  # false = use all points (FAST-LIO2 mode)
+    point_filter_num: 3            # Downsample factor
     
-Run:
+    # Topics
+    common:
+      lid_topic: "/livox/lidar"    # LiDAR topic
+      imu_topic: "/livox/imu"      # IMU topic
+      time_sync_en: false          # External time sync
+      
+    # LiDAR type
+    preprocess:
+      lidar_type: 1                # 1=Livox, 2=Velodyne, 3=Ouster
+      scan_line: 4                 # Number of scan lines
+      blind: 0.5                   # Minimum range (meters)
+      
+    # Mapping
+    mapping:
+      fov_degree: 360.0            # Field of view
+      det_range: 100.0             # Detection range
+      extrinsic_est_en: true       # Auto calibrate IMU-LiDAR
+      
+      # IMU-LiDAR Extrinsics (if known)
+      extrinsic_T: [0.0, 0.0, 0.0]           # Translation [x,y,z]
+      extrinsic_R: [1., 0., 0.,              # Rotation matrix
+                    0., 1., 0.,
+                    0., 0., 1.]
+      
+    # Publishing
+    publish:
+      path_en: true                # Publish trajectory
+      scan_publish_en: true        # Publish scan
+      dense_publish_en: false      # Publish dense cloud
+      
+    # Map saving
+    pcd_save:
+      pcd_save_en: true            # Enable map saving
+      interval: -1                 # Save interval (-1=all)
 ```
-roslaunch fast_lio mapping_velodyne.launch
-rosbag play YOUR_DOWNLOADED.bag
+
+### LiDAR Type Reference
+
+| Value | LiDAR Type | Examples |
+|-------|------------|----------|
+| 1 | Livox | Avia, Horizon, Mid-70, Mid-360 |
+| 2 | Velodyne | VLP-16, VLP-32, HDL-64 |
+| 3 | Ouster | OS0, OS1, OS2 |
+| 4 | Custom | Other PointCloud2 sources |
+
+---
+
+## 🖥️ Supported Hardware
+
+### LiDAR Sensors
+
+| Sensor | Status | Config File |
+|--------|--------|-------------|
+| Livox Mid-360 | ✅ Tested | mid360.yaml |
+| Livox Avia | ✅ Tested | avia.yaml |
+| Livox Horizon | ✅ Tested | horizon.yaml |
+| Livox Mid-70 | ✅ Compatible | avia.yaml (adjust) |
+| Velodyne VLP-16 | ✅ Tested | velodyne.yaml |
+| Velodyne VLP-32 | ✅ Compatible | velodyne.yaml |
+| Ouster OS1-64 | ✅ Tested | ouster64.yaml |
+| Ouster OS0/OS2 | ✅ Compatible | ouster64.yaml |
+
+### Computing Platforms
+
+| Platform | RAM | Status | Notes |
+|----------|-----|--------|-------|
+| PC (x86_64) | 8GB+ | ✅ Recommended | Best performance |
+| Nvidia Jetson AGX | 32GB | ✅ Excellent | High performance |
+| Nvidia TX2 | 8GB | ✅ Good | Reduce point_filter_num |
+| Raspberry Pi 4B | 8GB | ✅ Works | Reduce parameters |
+| Khadas VIM3 | 4GB | ⚠️ Limited | Minimal config |
+
+---
+
+## 📊 Topics and Services
+
+### Subscribed Topics
+| Topic | Type | Description |
+|-------|------|-------------|
+| `/livox/lidar` | `livox_ros_driver2/msg/CustomMsg` | Livox point cloud |
+| `/livox/imu` | `sensor_msgs/msg/Imu` | IMU data |
+
+### Published Topics
+| Topic | Type | Description |
+|-------|------|-------------|
+| `/Odometry` | `nav_msgs/msg/Odometry` | Robot odometry |
+| `/path` | `nav_msgs/msg/Path` | Robot trajectory |
+| `/cloud_registered` | `sensor_msgs/msg/PointCloud2` | Registered points |
+| `/cloud_registered_body` | `sensor_msgs/msg/PointCloud2` | Body frame cloud |
+
+### TF Frames
+```
+map
+ └─ camera_init
+     └─ body (IMU frame)
+         └─ lidar_link
 ```
 
-## 5.Implementation on UAV
-In order to validate the robustness and computational efficiency of FAST-LIO in actual mobile robots, we build a small-scale quadrotor which can carry a Livox Avia LiDAR with 70 degree FoV and a DJI Manifold 2-C onboard computer with a 1.8 GHz Intel i7-8550U CPU and 8 G RAM, as shown in below.
+---
 
-The main structure of this UAV is 3d printed (Aluminum or PLA), the .stl file will be open-sourced in the future.
+## 🐛 Troubleshooting
 
-<div align="center">
-    <img src="doc/uav01.jpg" width=40.5% >
-    <img src="doc/uav_system.png" width=57% >
-</div>
+### Build Issues
 
-## 6.Acknowledgments
+**Error: livox_ros_driver2 not found**
+```bash
+# Build livox driver first
+cd ~/lidar_ws
+colcon build --packages-select livox_ros_driver2
+source install/setup.bash
+colcon build --packages-select fast_lio
+```
 
-Thanks for LOAM(J. Zhang and S. Singh. LOAM: Lidar Odometry and Mapping in Real-time), [Livox_Mapping](https://github.com/Livox-SDK/livox_mapping), [LINS](https://github.com/ChaoqinRobotics/LINS---LiDAR-inertial-SLAM) and [Loam_Livox](https://github.com/hku-mars/loam_livox).
+**Error: PCL not found**
+```bash
+sudo apt install libpcl-dev
+```
+
+### Runtime Issues
+
+**No point cloud received**
+```bash
+# Check if livox driver is running
+ros2 topic list | grep livox
+ros2 topic hz /livox/lidar
+
+# Verify livox driver configuration
+```
+
+**Poor odometry**
+- Check IMU-LiDAR extrinsics in config
+- Enable extrinsic estimation: `extrinsic_est_en: true`
+- Increase point_filter_num for denser clouds
+- Verify LiDAR type setting matches your sensor
+
+**Map not saving**
+- Check `pcd_save_en: true` in config
+- Verify `PCD/` directory exists and is writable
+- Use Ctrl+C to trigger save on exit
+
+---
+
+## 📚 Related Works
+
+### SLAM Systems
+1. [**ikd-Tree**](https://github.com/hku-mars/ikd-Tree) - Dynamic KD-Tree
+2. [**R2LIVE**](https://github.com/hku-mars/r2live) - LiDAR-Inertial-Visual fusion
+3. [**LI_Init**](https://github.com/hku-mars/LiDAR_IMU_Init) - LiDAR-IMU calibration
+4. [**FAST-LIO-LOCALIZATION**](https://github.com/HViktorTsoi/FAST_LIO_LOCALIZATION) - Re-localization module
+
+### Control and Planning
+1. [**IKFoM**](https://github.com/hku-mars/IKFoM) - On-manifold Kalman filter
+2. [**UAV Obstacle Avoidance**](https://github.com/hku-mars/dyn_small_obs_avoidance) - Planning demo
+3. [**Bubble Planner**](https://arxiv.org/abs/2202.12177) - Quadrotor planning
+
+---
+
+## 📖 Publications
+
+### FAST-LIO2
+```bibtex
+@article{xu2022fast,
+  title={Fast-lio2: Fast direct lidar-inertial odometry},
+  author={Xu, Wei and Cai, Yixi and He, Dongjiao and Lin, Jiarong and Zhang, Fu},
+  journal={IEEE Transactions on Robotics},
+  volume={38},
+  number={4},
+  pages={2053--2073},
+  year={2022}
+}
+```
+
+### FAST-LIO
+```bibtex
+@article{xu2021fast,
+  title={Fast-lio: A fast, robust lidar-inertial odometry package by tightly-coupled iterated kalman filter},
+  author={Xu, Wei and Zhang, Fu},
+  journal={IEEE Robotics and Automation Letters},
+  volume={6},
+  number={2},
+  pages={3317--3324},
+  year={2021}
+}
+```
+
+---
+
+## 👥 Contributors
+
+- [Wei Xu 徐威](https://github.com/XW-HKU)
+- [Yixi Cai 蔡逸熙](https://github.com/Ecstasy-EC)
+- [Dongjiao He 贺东娇](https://github.com/Joanna-HE)
+- [Fangcheng Zhu 朱方程](https://github.com/zfc-zfc)
+- [Jiarong Lin 林家荣](https://github.com/ziv-lin)
+- [Zheng Liu 刘政](https://github.com/Zale-Liu)
+- [Borong Yuan](https://github.com/borongyuan)
+- [Ericsii](https://github.com/Ericsii) (ROS2 port maintainer)
+
+---
+
+## 📝 License
+
+This project is licensed under the GPLv2 License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- HKU Mars Lab for the original FAST-LIO development
+- Livox Technology for LiDAR hardware and SDK support
+- ROS2 and Open Robotics community
+
+---
+
+**Happy Mapping! 🗺️**

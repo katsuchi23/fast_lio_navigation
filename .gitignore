@@ -1,7 +1,82 @@
-build
-log
-install
+# ROS2 Build artifacts
+build/
+install/
+log/
+.colcon/
+
+# Python cache
 *.pyc
 __pycache__/
+*.pyo
+*.pyd
+.Python
+*.so
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Log files
 *.log
+
+# Rosbag files (uncomment if you want to exclude all bags)
+# *.bag
+# *.db3
+# rosbag2_*/
+
+# PCD files (large point cloud data - uncomment to exclude)
+# *.pcd
+
+# Map files
+# *.pgm
+# *.yaml
+
+# Build and temp files
+*.o
+*.a
+*.cmake
+CMakeCache.txt
+CMakeFiles/
+Makefile
+*.build
+*.devel
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+
+# Test coverage
+.coverage
+htmlcov/
+*.cover
+
+# Environment
+.env
+venv/
+ENV/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# OS files
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# Large data files - PCD and Rosbag
+# Point cloud files
+*.pcd
+
+# ROS2 rosbag files
+rosbag2_*/
+*.db3
+*.mcap
+
+# ROS1 rosbag files (legacy)
 *.bag
